@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Trading Post — June 2026 | MAY INT Trade Intelligence</title>
+<style>
+  /* ============================================================
+     THE TRADING POST — MAY INT Trade Intelligence
+     Issue #6 | June 2026
+     Brand: #1A1C28 (navy) | #A03730 (burgundy) | #F7F7F7 (light)
+  ============================================================ */
+  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Aptos', 'Inter', system-ui, -apple-system, Arial, sans-serif;
+    background: #DCDCDC;
+    color: #1A1C28;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrapper { width: 100%; background: #DCDCDC; padding: 28px 16px 48px; }
+
+  .container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.13);
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────── */
+  .header {
+    background: #1A1C28;
+    padding: 36px 44px 30px;
+  }
+  .header-masthead {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .header-title { font-size: 30px; font-weight: 800; color: #fff; letter-spacing: -0.8px; line-height: 1; }
+  .header-title span { color: #A03730; }
+  .header-sub { font-size: 10.5px; color: #8B8FA8; letter-spacing: 2.2px; text-transform: uppercase; margin-top: 5px; }
+  .header-issue {
+    text-align: right;
+    color: #8B8FA8;
+    font-size: 11.5px;
+    line-height: 1.55;
+  }
+  .header-issue strong { color: #fff; font-size: 13px; }
+  .header-rule { border: none; border-top: 1px solid #2E3144; margin: 0 0 16px; }
+  .header-tagline { font-size: 12px; color: #8B8FA8; letter-spacing: 0.4px; }
+  .header-tagline em { color: #A03730; font-style: normal; }
+
+  /* ── SECTION CHROME ──────────────────────────────────────── */
+  .section { padding: 32px 44px; border-bottom: 1px solid #EBEBEB; }
+  .section:last-of-type { border-bottom: none; }
+  .section-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #A03730;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1A1C28;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .section-rule { border: none; border-top: 2px solid #A03730; width: 38px; margin-bottom: 18px; }
+  .section p { margin-bottom: 14px; color: #2D2F3E; }
+  .section p:last-child { margin-bottom: 0; }
+  h3 { font-size: 13.5px; font-weight: 700; color: #1A1C28; margin: 20px 0 8px; letter-spacing: 0.2px; }
+  h4 { font-size: 12.5px; font-weight: 700; color: #A03730; margin: 16px 0 6px; }
+
+  /* ── SNAPSHOT GRID ───────────────────────────────────────── */
+  .snapshot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .snap-card {
+    background: #F7F7F7;
+    border-radius: 4px;
+    padding: 14px 16px;
+    border-left: 3px solid #A03730;
+  }
+  .snap-label { font-size: 9px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #8B8FA8; margin-bottom: 4px; }
+  .snap-value { font-size: 20px; font-weight: 700; color: #1A1C28; line-height: 1; }
+  .snap-meta { font-size: 10.5px; color: #6B7280; margin-top: 4px; }
+  .snap-up { color: #B45309; }
+  .snap-dn { color: #A03730; }
+  .snap-flat { color: #4B5563; }
+  .snap-good { color: #166534; }
+
+  /* ── DATA TABLE ──────────────────────────────────────────── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 18px 0; }
+  .data-table th {
+    background: #1A1C28;
+    color: #F7F7F7;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 9px 12px;
+    text-align: left;
+  }
+  .data-table td { padding: 8px 12px; border-bottom: 1px solid #F0F0F0; color: #2D2F3E; }
+  .data-table tr:nth-child(even) td { background: #FAFAFA; }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table .tag-up { color: #B45309; font-weight: 600; }
+  .data-table .tag-dn { color: #A03730; font-weight: 600; }
+  .data-table .tag-flat { color: #6B7280; font-weight: 600; }
+  .data-table .tag-good { color: #166534; font-weight: 600; }
+
+  /* ── COMMODITY CARDS ─────────────────────────────────────── */
+  .commodity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .comm-card {
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    padding: 14px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .comm-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: #A03730;
+  }
+  .comm-name { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8B8FA8; margin-bottom: 4px; }
+  .comm-price { font-size: 22px; font-weight: 800; color: #1A1C28; line-height: 1; }
+  .comm-unit { font-size: 11px; color: #6B7280; margin-top: 2px; }
+  .comm-change { font-size: 11px; margin-top: 6px; font-weight: 600; }
+  .comm-change.up { color: #B45309; }
+  .comm-change.dn { color: #A03730; }
+  .comm-change.good { color: #166534; }
+
+  /* ── CSS BAR CHARTS ──────────────────────────────────────── */
+  .chart-title { font-size: 11px; font-weight: 700; color: #1A1C28; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 1px; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 9px; gap: 10px; }
+  .bar-label { font-size: 11px; color: #4B5563; width: 48px; flex-shrink: 0; text-align: right; }
+  .bar-track { flex: 1; background: #F0F0F0; border-radius: 2px; height: 14px; position: relative; }
+  .bar-fill { height: 100%; border-radius: 2px; background: #1A1C28; position: absolute; left: 0; top: 0; }
+  .bar-fill.accent { background: #A03730; }
+  .bar-fill.good  { background: #166534; }
+  .bar-val { font-size: 11px; font-weight: 700; color: #1A1C28; width: 60px; flex-shrink: 0; }
+
+  /* ── CALLOUT / HIGHLIGHT ─────────────────────────────────── */
+  .callout {
+    background: #F7F7F7;
+    border-left: 4px solid #A03730;
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 13.5px;
+    color: #2D2F3E;
+  }
+  .callout strong { color: #A03730; }
+
+  .alert-box {
+    background: #FEF3C7;
+    border-left: 4px solid #B45309;
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 13.5px;
+    color: #2D2F3E;
+  }
+  .alert-box strong { color: #B45309; }
+
+  .positive-box {
+    background: #F0FDF4;
+    border-left: 4px solid #166534;
+    border-radius: 0 4px 4px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 13.5px;
+    color: #2D2F3E;
+  }
+  .positive-box strong { color: #166534; }
+
+  /* ── RISK TAGS ───────────────────────────────────────────── */
+  .risk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 18px 0; }
+  .risk-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #F7F7F7; border-radius: 4px; }
+  .risk-badge {
+    font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 3px 7px; border-radius: 2px; flex-shrink: 0; margin-top: 2px;
+  }
+  .risk-high { background: #A03730; color: #fff; }
+  .risk-med  { background: #B45309; color: #fff; }
+  .risk-low  { background: #4B5563; color: #fff; }
+  .risk-text { font-size: 12px; color: #2D2F3E; line-height: 1.45; }
+  .risk-text strong { display: block; color: #1A1C28; font-weight: 700; font-size: 12.5px; }
+
+  /* ── OPPORTUNITY CARDS ───────────────────────────────────── */
+  .opp-card {
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin: 12px 0;
+    position: relative;
+  }
+  .opp-label { font-size: 9px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: #A03730; margin-bottom: 6px; }
+  .opp-title { font-size: 14px; font-weight: 700; color: #1A1C28; margin-bottom: 8px; }
+  .opp-body { font-size: 13px; color: #4B5563; line-height: 1.55; }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  .footer {
+    background: #1A1C28;
+    padding: 28px 44px 24px;
+    color: #8B8FA8;
+    font-size: 11px;
+  }
+  .footer-logo { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .footer-logo span { color: #A03730; }
+  .footer-sub { font-size: 11px; color: #8B8FA8; margin-bottom: 14px; }
+  .footer-contact { font-size: 12px; margin-bottom: 14px; }
+  .footer-contact a { color: #A03730; text-decoration: none; }
+  .footer-divider { border: none; border-top: 1px solid #2E3144; margin: 14px 0; }
+  .footer-disclaimer { font-size: 10px; color: #5A5E72; line-height: 1.6; }
+  .footer-disclaimer a { color: #4A4E60; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .section { padding: 24px 20px; }
+    .header { padding: 24px 20px 20px; }
+    .footer { padding: 22px 20px; }
+    .snapshot-grid { grid-template-columns: repeat(2, 1fr); }
+    .commodity-grid { grid-template-columns: 1fr; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .header-masthead { flex-direction: column; gap: 12px; }
+    .header-issue { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="container">
+
+<!-- ══ HEADER ══════════════════════════════════════════════ -->
+<div class="header">
+  <div class="header-masthead">
+    <div>
+      <div class="header-title">The Trading <span>Post</span></div>
+      <div class="header-sub">MAY INT Trade Intelligence</div>
+    </div>
+    <div class="header-issue">
+      <strong>Issue #6 — June 2026</strong><br>
+      Published 17 June 2026<br>
+      MAY International Trade Services Ltd.
+    </div>
+  </div>
+  <hr class="header-rule">
+  <div class="header-tagline">Bangladesh &middot; Trade Finance &middot; Commodities &middot; Risk Intelligence &middot; <em>Monthly Edition</em></div>
+</div>
+
+<!-- ══ 1. EDITORIAL ═════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Opening Note</div>
+  <div class="section-title">From the Desk of MAY INT Intelligence</div>
+  <div class="section-rule"></div>
+
+  <p>June 2026 is defined by two events that will shape Bangladesh's economic trajectory for the next several years — one external, one domestic, both consequential. On June 5, Finance Minister Amir Khosru Mahmud Chowdhury presented the FY2026–27 national budget: Tk 9.38 lakh crore, the largest in Bangladesh's history, and the first budget of a BNP government in twenty years. Nine days later, on June 14, the United States and Iran reached a peace agreement to reopen the Strait of Hormuz, triggering a $29 per barrel collapse in Brent crude. Both events landed in the same month. Understanding Bangladesh's near-term outlook requires holding both of them simultaneously.</p>
+
+  <p>The budget matters as much as the Hormuz deal — and in some respects more. Geopolitical agreements can unravel; a budget sets fiscal, trade, and investment policy for the next twelve months and frames the government's relationship with the IMF for longer. At Tk 9.38 lakh crore with a deficit of 3.55% of GDP, the FY27 budget is architecturally IMF-compatible. But it rests on a revenue target — Tk 6.95 lakh crore — that requires the National Board of Revenue to collect nearly 50% more than it managed in FY26. That gap between ambition and institutional capacity is the central fiscal risk of the new government's first year. Compounding this, the budget is conspicuously silent on LDC graduation in November 2026 — the structural trade shock that will begin phasing out Bangladesh's preferential tariff access to the EU precisely as RMG exports are already contracting 8.29% year-on-year.</p>
+
+  <p>On the Hormuz deal: Brent fell from $109 to approximately $80 per barrel in two sessions, delivering material relief to Bangladesh's energy import bill after three months of crisis-level costs. Formal signing is scheduled for June 19 in Switzerland, with mine clearance to follow. However, the strait had zero commercial transits as of June 17 — a peace agreement is not a functioning shipping lane. Physical normalisation is weeks away at minimum, and the domestic inflation transmission from the crisis is not finished: Bangladesh's May CPI came in at 9.42%, a 16-month high, with food inflation accelerating to 9.06%. The relief is real, but it arrives with a lag.</p>
+
+  <p>On the external accounts, the picture has improved markedly. FX reserves reached $35.63 billion — a 43-month high — following a $1 billion ADB budget support loan and the sixth consecutive month of $3 billion-plus remittance inflows. Under BPM-6 methodology, usable reserves crossed $31 billion for the first time on record. The IMF has extended its programme to January 2027, and the fifth review is underway with the sixth tranche (~$400 million) in sight. The RMG sector, however, is sending a different signal: May exports fell 8.29% year-on-year, and the July–May cumulative is now 3.41% below last year. The base-effect flattery from April is exhausted. Freight rates continue rising on peak season dynamics — the WCI reached $3,549/40ft on June 11.</p>
+
+  <p>MAY INT's read for June: the budget and the Hormuz deal are the twin anchors of Bangladesh's FY27 story. One sets the domestic policy framework; the other determines the external price environment in which that framework must be executed. The critical question is not whether these are positive developments — they are — but whether the institutions responsible for delivering on them are equal to the task. The revenue targets, the reform commitments, the strait reopening timeline, and the LDC graduation framework will all be tested in the coming months. June is the starting line, not the finish.</p>
+</div>
+
+<!-- ══ 2. MARKET SNAPSHOT ════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Market Snapshot</div>
+  <div class="section-title">Key Indicators — June 2026</div>
+  <div class="section-rule"></div>
+
+  <div class="snapshot-grid">
+    <div class="snap-card">
+      <div class="snap-label">BDT / USD</div>
+      <div class="snap-value">122.75</div>
+      <div class="snap-meta snap-flat">▸ Stable (May: 122.75)</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">FX Reserves (Gross)</div>
+      <div class="snap-value">$35.63B</div>
+      <div class="snap-meta snap-good">▲ 43-month high — ADB $1B boost</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">CPI Inflation</div>
+      <div class="snap-value">9.42%</div>
+      <div class="snap-meta snap-up">▲ 16-month high (May data)</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Brent Crude</div>
+      <div class="snap-value">~$80</div>
+      <div class="snap-meta snap-good">▼ /bbl — Hormuz deal collapse in price</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Remittance (May)</div>
+      <div class="snap-value">$3.43B</div>
+      <div class="snap-meta snap-good">▲ 6th consecutive $3B+ month</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">WCI Freight</div>
+      <div class="snap-value">$3,549</div>
+      <div class="snap-meta snap-up">▲ /40ft — Peak season surge (Jun 11)</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Indicator</th>
+        <th class="num">Value</th>
+        <th class="num">Prior Month</th>
+        <th>Signal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Policy Rate (BB)</td>
+        <td class="num">10.00%</td>
+        <td class="num">10.00%</td>
+        <td class="tag-flat">HOLD</td>
+      </tr>
+      <tr>
+        <td>FX Reserves (BPM-6)</td>
+        <td class="num">$31.07B ★</td>
+        <td class="num">$29.65B</td>
+        <td class="tag-good">RECORD HIGH</td>
+      </tr>
+      <tr>
+        <td>Remittance Jul–May FY26</td>
+        <td class="num">$32.76B</td>
+        <td class="num">$27.51B prior yr</td>
+        <td class="tag-good">+19.1% YoY</td>
+      </tr>
+      <tr>
+        <td>RMG Exports (May)</td>
+        <td class="num">$3.59B</td>
+        <td class="num">$3.92B prior yr</td>
+        <td class="tag-dn">−8.3% YoY</td>
+      </tr>
+      <tr>
+        <td>RMG Exports Jul–May</td>
+        <td class="num">cumulative</td>
+        <td class="num">prior yr</td>
+        <td class="tag-dn">−3.4% YoY</td>
+      </tr>
+      <tr>
+        <td>Brent Crude</td>
+        <td class="num">~$80/bbl</td>
+        <td class="num">$109/bbl</td>
+        <td class="tag-good">−27% (Hormuz deal)</td>
+      </tr>
+      <tr>
+        <td>IMF Programme</td>
+        <td class="num">Extended Jan 2027</td>
+        <td class="num">Jul 2026</td>
+        <td class="tag-good">5TH REVIEW OPEN</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:11px;color:#8B8FA8;">★ BPM-6 $31.07B: first time on record above $31B. Sources: Bangladesh Bank, BGMEA, Drewry, IMF, ADB.</p>
+</div>
+
+<!-- ══ 3. ECONOMIC OUTLOOK ═══════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Economic Outlook</div>
+  <div class="section-title">The Inflection Point: External Recovery, Domestic Lag</div>
+  <div class="section-rule"></div>
+
+  <p>June 2026 marks an inflection in Bangladesh's macro cycle — but not a clean one. The external position is improving rapidly: gross reserves at $35.63 billion, BPM-6 usable reserves at a record $31.07 billion, the sixth consecutive $3 billion-plus remittance month, a $1 billion ADB budget support loan, and Brent crude in the process of repricing $29 per barrel lower on the Hormuz peace deal. These are material positives on the external account.</p>
+
+  <p>The domestic picture has not yet turned. May CPI at 9.42% is the highest reading in 16 months — the energy cost shock that began in April is still transmitting through the price level. Food inflation at 9.06% is particularly concerning from a social stability perspective, as it disproportionately affects lower-income households and rural consumers (rural inflation: 9.48%). The government's stated ambition of bringing inflation below 7% by June 2026 has not been achieved — but the path toward that target has now become more credible with the Hormuz deal in place.</p>
+
+  <div class="positive-box">
+    <strong>The Hormuz dividend, quantified:</strong> At Bangladesh's approximate crude import run-rate, a sustained $29/bbl price reduction translates to an annualised saving of approximately $600–700 million on the crude import bill alone. LNG price reductions — which typically lag crude movements by 30–60 days under oil-indexed contract structures — will add further relief. The full energy import bill relief, if sustained, could partially reverse the $4.8 billion annualised cost surge from the crisis.
+  </div>
+
+  <p>Bangladesh Bank faces a complex monetary policy setting. The external improvement argues for eventual easing; domestic inflation at a cycle high argues for caution. The base case is that the policy rate stays at 10% through the IMF's fifth review and into Q3, with the July review providing a cleaner basis for forward guidance once the Hormuz reopening is confirmed and inflation data from June (released in July) begins to reflect the price pass-through reversal.</p>
+</div>
+
+<!-- ══ 4. TRADE FINANCE ═══════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Trade Finance</div>
+  <div class="section-title">Managing the Whipsaw: From LC Shortfall to Commodity Price Reversal</div>
+  <div class="section-rule"></div>
+
+  <p>The Hormuz deal has reversed the trade finance challenge from one direction to another with unusual speed. In May, the dominant practitioner concern was underfunded energy LCs: LCs opened at $75–80/bbl were settling at $109/bbl, creating 35–40% payment gaps on the commodity component. Within days of the June 14 peace deal announcement, Brent fell below $85/bbl. Banks and corporates now face a different set of considerations.</p>
+
+  <h3>Immediate Implications for Open Positions</h3>
+
+  <p><strong>LCs opened during the peak ($100–115/bbl):</strong> Any energy import LC opened in April or May at peak crisis prices and maturing in July–September will now price against a lower commodity value. For LCs that were structured with a variable pricing mechanism, this is straightforward. For fixed-amount LCs, the overfunding creates a refund or credit balance at settlement — a welcome outcome after months of shortfall concerns.</p>
+
+  <p><strong>New LCs in a volatile price environment:</strong> Structuring new energy import LCs in June and July carries unusual basis risk in both directions. Brent has moved $29/bbl in six trading sessions. The deal is signed in principle but not yet physically operational — the strait had zero commercial transits as of June 17. Banks structuring 90-day energy import LCs today are pricing against a commodity that may be $70 or $90/bbl at maturity. Structuring LCs with wider commodity price buffers (15–20% above spot rather than the conventional 5–10%) remains prudent until transit normalisation is confirmed.</p>
+
+  <div class="alert-box">
+    <strong>Watch point — freight:</strong> Unlike crude oil, container freight rates have not yet responded to the Hormuz deal. The WCI rose 3% to $3,549/40ft on June 11 — driven by peak season demand and US tariff front-loading. The Hormuz reopening will reduce bunker costs for shipping lines, but the peak season demand dynamic means freight rate relief is likely a Q4 story, not Q3.
+  </div>
+
+  <h3>BOFR — Third Month of Operation</h3>
+  <p>The BOFR is now in its third operational month, with daily rate signals well established. The floating rate transition should be substantially complete by September. The July monetary policy review — expected to provide clearer forward guidance — will be the next significant event for portfolios with BOFR-linked floating rate exposure.</p>
+</div>
+
+<!-- ══ 5. CREDIT RISK ════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Credit &amp; Counterparty Risk</div>
+  <div class="section-title">Sovereign Outlook Improving; RMG Sector Watch Remains Active</div>
+  <div class="section-rule"></div>
+
+  <p>Bangladesh's sovereign credit outlook has improved materially over June. The combination of the ADB $1 billion budget support loan, record BPM-6 reserves, sustained remittance performance, and a falling energy import bill outlook represents a meaningful positive re-rating signal for external creditors and rating agency analysts. The IMF programme extension to January 2027 removes the July review cliff-edge that had introduced programme continuity uncertainty.</p>
+
+  <h3>IMF Fifth Review: Key Conditionality Areas</h3>
+  <p>The fifth review, linked to the release of the sixth tranche (~$400 million), is assessing progress on Bangladesh Bank's financial sector reform agenda. Key benchmarks include: NPL resolution timelines for state-owned commercial banks, the BOFR transition completion schedule, and the government's fiscal consolidation path for FY27. The Hormuz crisis has provided a ready-made argument for why fiscal consolidation has been slower than targeted — but the IMF will expect the energy cost relief to translate into subsidy reduction rather than fiscal expansion.</p>
+
+  <h3>RMG Sector: Credit Risk Watch</h3>
+  <p>The May RMG export decline of 8.29% year-on-year — confirmed by the July–May cumulative figure of −3.41% — warrants a revision to credit assessments of RMG-sector borrowers. The April base-effect narrative that softened the significance of export data through mid-year is no longer applicable. Banks with concentrated RMG working capital portfolios should review forward order coverage ratios for their top borrowers; a sustained 8–10% YoY export decline would, if continued, begin to affect debt service capacity at the facility level within 2–3 quarters.</p>
+</div>
+
+<!-- ══ 6. MARITIME & SUPPLY CHAIN ════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Maritime &amp; Supply Chain</div>
+  <div class="section-title">Hormuz Deal Signed, Strait Still Closed: The Reopening Timeline</div>
+  <div class="section-rule"></div>
+
+  <p>The market distinction that matters most in June's maritime context: a peace deal and a functioning shipping lane are not the same thing. As of June 17, the Strait of Hormuz has zero commercial transits against a normal run-rate of approximately 94 vessels per day. The formal peace memorandum is scheduled for signing in Switzerland on June 19, with mine clearance operations planned to begin immediately after. Full commercial transit normalisation, according to shipping industry analysts, is more likely to occur over weeks to months than days.</p>
+
+  <div class="callout">
+    <strong>The reopening sequence:</strong> (1) Political agreement signed ✓ June 19 target &rarr; (2) Mine clearance operations begin &rarr; (3) Hazard-free transit corridor declared &rarr; (4) War risk insurance premiums normalise &rarr; (5) Commercial volume resumes. Steps 2–5 are estimated at 4–12 weeks by marine underwriters. Shipowners are not dispatching vessels until step 3 is confirmed.
+  </div>
+
+  <h3>Container Freight: No Relief Yet</h3>
+  <p>Container freight rates diverge sharply from the crude oil price response to the Hormuz deal. The WCI reached $3,549/40ft on June 11 — the highest level in over a year — driven by two independent dynamics: peak season demand front-loading (shippers building inventory ahead of Q3 consumer demand) and US tariff front-loading (importers accelerating shipments before potential July tariff changes). These demand factors will persist regardless of Hormuz status. Bunker cost relief from lower oil prices will emerge eventually, but carrier surcharge structures typically lag by 4–8 weeks.</p>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>Route</th><th class="num">Rate ($/40ft)</th><th>WoW</th><th>vs. Pre-Crisis</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Global Average (WCI)</td><td class="num">$3,549</td><td class="tag-up">+3%</td><td class="tag-up">+40%</td></tr>
+      <tr><td>Shanghai → Rotterdam</td><td class="num">~$3,100</td><td class="tag-up">+8%</td><td class="tag-up">+38%</td></tr>
+      <tr><td>Shanghai → Los Angeles</td><td class="num">$4,683</td><td class="tag-up">+3%</td><td class="tag-up">+52%</td></tr>
+      <tr><td>Shanghai → New York</td><td class="num">$5,870</td><td class="tag-up">+7%</td><td class="tag-up">+56%</td></tr>
+    </tbody>
+  </table>
+
+  <p>Red Sea routing restrictions remain fully in place — Cape of Good Hope rerouting is still the operating standard on Asia-Europe lanes. The Hormuz deal addresses Gulf energy routing, not Red Sea commercial shipping; these are separate geopolitical files. Bangladesh RMG exporters should not expect Red Sea normalisation as a near-term scenario.</p>
+</div>
+
+<!-- ══ 7. COMMODITY INTELLIGENCE ══════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Commodity Intelligence</div>
+  <div class="section-title">Brent −27% in Six Sessions; Agricultural Prices Diverge</div>
+  <div class="section-rule"></div>
+
+  <p>The Hormuz peace deal produced the most dramatic short-term crude oil price movement in years. Brent, which had been trading at approximately $109/bbl through mid-May, fell to approximately $80/bbl on June 16 — a decline of approximately 27% in six trading sessions following the deal announcement. This price move has significant implications for Bangladesh's energy import economics, though the timing of the benefit depends on when physical supply resumes through the strait and how quickly oil-indexed LNG contracts reprice.</p>
+
+  <div class="commodity-grid">
+    <div class="comm-card">
+      <div class="comm-name">Brent Crude</div>
+      <div class="comm-price">~$80</div>
+      <div class="comm-unit">USD / barrel (Jun 16)</div>
+      <div class="comm-change good">▼ −27% on Hormuz deal — from $109 in May</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Palm Oil</div>
+      <div class="comm-price">~$950</div>
+      <div class="comm-unit">USD / MT (est., softening)</div>
+      <div class="comm-change dn">▼ Easing on lower energy input costs</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Cotton</div>
+      <div class="comm-price">$1.55</div>
+      <div class="comm-unit">USD / kg (~70 USc/lb)</div>
+      <div class="comm-change good">▼ Softening; relief for RMG input costs</div>
+    </div>
+    <div class="comm-card">
+      <div class="comm-name">Wheat</div>
+      <div class="comm-price">~$205</div>
+      <div class="comm-unit">USD / MT</div>
+      <div class="comm-change up">▲ US drought premium; food inflation risk</div>
+    </div>
+  </div>
+
+  <p>Palm oil at approximately $950/MT has softened modestly from May's $990/MT level, partly reflecting the energy sector repricing (palm oil's biodiesel demand component is energy-linked) and partly seasonal supply improvements from Southeast Asia. This provides marginal relief to Bangladesh's food CPI, though the transmission from global palm oil prices to domestic food basket prices typically takes 4–8 weeks.</p>
+
+  <p>Cotton at approximately $1.55/kg (70 USc/lb) is softening gradually — a modest positive for Bangladesh's RMG sector on the input cost side. However, input cost relief will not compensate for a demand-driven export volume decline; the two dynamics are operating independently. Wheat at ~$205/MT is ticking higher on US drought premium and USDA supply revisions — a risk factor for Bangladesh's food inflation outlook given domestic flour price sensitivity.</p>
+</div>
+
+<!-- ══ 8. RISK RADAR ═══════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Risk Radar</div>
+  <div class="section-title">Risk Profile Shifting: Hormuz Resolved, New Risks Emerging</div>
+  <div class="section-rule"></div>
+
+  <div class="risk-grid">
+    <div class="risk-item">
+      <span class="risk-badge risk-high">HIGH</span>
+      <div class="risk-text">
+        <strong>Inflation Peak Not Yet Reached</strong>
+        May CPI at 9.42% is a 16-month high. Energy price transmission into domestic costs continues. June and July prints — before Hormuz relief flows through — may exceed 9.5%. Policy response options are constrained.
+      </div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-badge risk-high">HIGH</span>
+      <div class="risk-text">
+        <strong>Hormuz Reopening Implementation</strong>
+        Deal signed in principle; strait still closed June 17. Mine clearance, security protocols, and insurance market re-rating must precede full transit. A failed or delayed reopening would reverse the oil price rally.
+      </div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-badge risk-med">MED</span>
+      <div class="risk-text">
+        <strong>RMG Export Structural Decline</strong>
+        May −8.3% YoY eliminates the base-effect explanation. Jul–May cumulative −3.4% signals demand softness. If sustained at −5% to −10%, debt service pressure on RMG-sector borrowers will emerge by Q4.
+      </div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-badge risk-med">MED</span>
+      <div class="risk-text">
+        <strong>Freight Rates — Peak Season Spike</strong>
+        WCI at $3,549/40ft and rising despite Hormuz deal. US tariff front-loading and FIFA World Cup logistics demand are independent drivers. RMG exporters face compressed margins through Q3.
+      </div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-badge risk-med">MED</span>
+      <div class="risk-text">
+        <strong>IMF Conditionality Execution</strong>
+        5th review requires demonstrated reform progress. The programme extension to January 2027 reduces cliff-edge risk but increases the number of monitoring checkpoints. Execution risk remains real.
+      </div>
+    </div>
+    <div class="risk-item">
+      <span class="risk-badge risk-low">LOW</span>
+      <div class="risk-text">
+        <strong>FX / BDT Stability</strong>
+        Record BPM-6 reserves, falling energy import bill, and strong remittances significantly reduce BDT depreciation risk. BDT/USD at 123.00 is expected to remain broadly stable through Q3.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 9. REGULATORY WATCH ════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Regulatory &amp; Compliance Watch</div>
+  <div class="section-title">IMF Extension, ADB Budget Support, and the July Policy Review</div>
+  <div class="section-rule"></div>
+
+  <h3>IMF Programme Extended to January 2027</h3>
+  <p>The six-month programme extension — moving the end date from July 2026 to January 27, 2027 — was requested by Dhaka and reflects mutual recognition that the reform timeline has been compressed by the energy shock. The extension is not a programme failure; it is a rational adjustment that preserves the reform framework while allowing the macro disruption to partially normalise before the final review. The fifth review, linked to the sixth tranche (~$400 million), is the immediate focus. The IMF mission is expected to complete its assessment in July–August, with tranche disbursement following upon satisfactory completion.</p>
+
+  <h3>ADB $1 Billion Budget Support Loan</h3>
+  <p>The Asian Development Bank's $1 billion budget support loan, credited to Bangladesh's reserves in June, is the largest single DFI disbursement to Bangladesh in recent years. The loan is linked to structural reform commitments in energy, financial sector governance, and social protection. For trade finance practitioners, the ADB disbursement has two practical implications: it has pushed gross reserves to a 43-month high, reducing external vulnerability premiums in Bangladesh-linked credit transactions; and the reform conditionality attached to it is broadly consistent with IMF programme benchmarks, creating alignment across the multilateral framework.</p>
+
+  <h3>Bangladesh Bank July Monetary Policy Review</h3>
+  <p>The Bangladesh Bank's July monetary policy review — the first since the Hormuz peace deal — will be watched closely for forward guidance signals. The central bank faces an impossible near-term balance: domestic CPI at a 16-month high argues for holding or tightening, while the improving external position and lower energy import trajectory argue for a signalled easing path. The most likely outcome is a hold at 10% with a change in forward language — specifically, an acknowledgement that the inflation trajectory is expected to moderate in H2 FY27 as energy cost relief flows through.</p>
+
+  <h3>BOFR — Third Month; Transition Approaching Completion</h3>
+  <p>The BOFR daily rate continues to function smoothly in its third month. The market consensus is that by September — six months after launch — the transition from legacy interbank benchmarks will be substantially complete. Banks with outstanding documentation amendments should treat Q3 as the execution deadline.</p>
+</div>
+
+<!-- ══ 10. NATIONAL BUDGET FY2026-27 ═════════════════════════ -->
+<div class="section">
+  <div class="section-label">National Budget</div>
+  <div class="section-title">FY2026–27 Budget: Ambition at Scale, Credibility Under Scrutiny</div>
+  <div class="section-rule"></div>
+
+  <p>Finance Minister Amir Khosru Mahmud Chowdhury presented Bangladesh's FY2026–27 national budget on June 5 — the first budget of the newly elected BNP government, and the first BNP-led budget in twenty years. At Tk 9.38 lakh crore (approximately $76 billion), it is the largest in Bangladesh's history, representing a 19% increase over the revised FY26 outlay. The headline numbers are bold. The execution arithmetic is demanding.</p>
+
+  <div class="snapshot-grid" style="margin:18px 0;">
+    <div class="snap-card">
+      <div class="snap-label">Total Outlay</div>
+      <div class="snap-value">Tk 9.38L cr</div>
+      <div class="snap-meta snap-up">▲ +19% over revised FY26</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Revenue Target</div>
+      <div class="snap-value">Tk 6.95L cr</div>
+      <div class="snap-meta snap-up">▲ ~50% above FY26 collection</div>
+    </div>
+    <div class="snap-card">
+      <div class="snap-label">Fiscal Deficit</div>
+      <div class="snap-value">3.55% GDP</div>
+      <div class="snap-meta snap-good">▸ Within IMF 5% ceiling</div>
+    </div>
+  </div>
+
+  <h3>The Revenue Credibility Gap</h3>
+  <p>The single most analytically important number in the FY27 budget is not the headline outlay — it is the revenue target. The National Board of Revenue (NBR) collected approximately Tk 4 lakh crore in FY26. The FY27 revenue target of Tk 6.95 lakh crore requires a collection increase of approximately Tk 2.95 lakh crore — a near-50% jump in a single fiscal year. Bangladesh has never achieved revenue growth of that magnitude. Even under the most optimistic assumptions about broadening the tax net and improving compliance, a shortfall of Tk 1.5–2 lakh crore against target appears likely. How that gap is financed — domestic borrowing, foreign loans, or expenditure compression — will be the defining fiscal management question of FY27.</p>
+
+  <div class="callout">
+    <strong>IMF alignment:</strong> The 3.55% of GDP deficit target is the most credible number in the budget from a multilateral perspective. The IMF's fifth review conditionality centres on improving the tax-to-GDP ratio — the FY27 revenue ambition signals intent, even if the magnitude is unlikely to be achieved. A partial miss that still improves the tax-to-GDP ratio by 0.5–0.8 percentage points would likely satisfy IMF benchmarks.
+  </div>
+
+  <h3>Energy Subsidies: A Reform Opportunity the Budget Cannot Ignore</h3>
+  <p>The budget contains reform language on energy subsidies — committing to a gradual rationalisation under IMF conditionality. The timing is unusually favourable: the Hormuz peace deal is reducing Brent crude from $109 to approximately $80/bbl, cutting the government's energy subsidy cost on a mark-to-market basis even before any policy change. This creates a narrow window for the government to lock in subsidy reform without imposing new consumer hardship — lower international prices absorb some of the pass-through impact of reducing the subsidy rate. If the government allows lower international energy costs to fully pass through to consumers while simultaneously reducing the subsidy line in the budget, it captures the fiscal benefit without triggering the political cost. This is the most fiscally intelligent move available in FY27.</p>
+
+  <h3>Banking Sector: Reform Language, Reform Test</h3>
+  <p>Finance Minister Chowdhury acknowledged a "deeply troubled financial sector marked by years of irregularities, politically influenced lending, weak oversight, and the concealment of bad loans." This is unusually candid budget language — and it directly mirrors IMF conditionality language on NPL resolution and governance reform. For trade finance practitioners, the key watchpoint is whether the budget's banking reform commitments translate into Bangladesh Bank operational guidance — specifically on loan classification standards, resolution timelines for state-owned bank NPL portfolios, and capital adequacy requirements. Strong budget language has appeared before; implementation is what the IMF will be measuring.</p>
+
+  <h3>LDC Graduation: The Budget's Unspoken Structural Risk</h3>
+  <p>Notably absent from the budget's headline coverage is an explicit framework for managing Bangladesh's scheduled graduation from Least Developed Country (LDC) status in November 2026. LDC graduation will begin phasing out the preferential tariff access — including the EU's Everything But Arms (EBA) scheme — that has underpinned Bangladesh's RMG export model for two decades. In a month when RMG exports are already declining 8.29% year-on-year, the absence of a detailed LDC graduation adjustment framework in the first budget of a new government is a material analytical concern. The revenue implications of losing EBA access will compound the existing demand softness in RMG export markets.</p>
+
+  <div class="alert-box">
+    <strong>Trade finance implication:</strong> The budget's domestic borrowing component — Tk 112,000 crore from domestic banks — will crowd private sector credit if revenue targets are missed and borrowing escalates. Banks managing RMG working capital portfolios should model the scenario where government borrowing demand compresses private credit availability in H2 FY27.
+  </div>
+
+  <p><strong>MAY INT's assessment:</strong> The FY27 budget is best read as a statement of intent by a new government navigating a complex inheritance: an energy shock, an IMF programme, a troubled banking sector, and an export sector under structural pressure. The fiscal framework is IMF-compatible on the deficit line. The revenue ambition is aspirational. The reform language on energy and banking is the right language. The LDC graduation gap is the most significant analytical omission. Whether this budget is remembered as the foundation of Bangladesh's recovery or as an overreach that required mid-year correction will depend almost entirely on two things: how much of the revenue target the NBR can actually collect, and whether the Hormuz peace dividend is deployed with fiscal discipline rather than absorbed into expanded spending.</p>
+</div>
+
+<!-- ══ 11. OPPORTUNITY CORNER ════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Opportunity Corner</div>
+  <div class="section-title">Three Openings Emerging From the Inflection</div>
+  <div class="section-rule"></div>
+
+  <div class="opp-card">
+    <div class="opp-label">Energy Import Refinancing</div>
+    <div class="opp-title">Repricing LCs and Supply Contracts as Oil Falls</div>
+    <div class="opp-body">With Brent at ~$80/bbl and likely to fall further as Hormuz reopens, Bangladesh energy importers — power producers, refiners, and industrial users — have an opportunity to refinance or restructure energy import facilities that were priced against peak crisis rates. Banks that can move quickly to offer repriced facilities as the Hormuz reopening unfolds will capture relationship value from clients who have been under significant margin pressure for three months. The window is narrow: once prices stabilise at new lower levels, the refinancing urgency diminishes.</div>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-label">IMF Tranche &amp; ADB Multiplier</div>
+    <div class="opp-title">Multilateral Disbursement as a Trade Credit Signal</div>
+    <div class="opp-body">The combination of ADB $1B disbursed and IMF $400M tranche in sight creates a strong multilateral endorsement signal for Bangladesh's external creditworthiness. For trade finance banks extending correspondent credit limits to Bangladeshi counterparties, June represents a favourable moment to review and potentially expand clean credit lines — the external risk indicators (reserves, remittance, falling energy import bill) are all pointing in the right direction simultaneously for the first time in 2026.</div>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-label">RMG Market Diversification Finance</div>
+    <div class="opp-title">Supporting Exporters Entering New Buyer Markets</div>
+    <div class="opp-body">Bangladesh's RMG sector needs to diversify its buyer base — the 8.3% YoY decline reflects Western buyer demand softness, but Japan, Australia, and the Gulf Cooperation Council markets have been growing their Bangladesh apparel imports. Exporters actively pursuing new market diversification require trade finance structures that differ from their established EU/US facility templates: different payment terms, unfamiliar buyer credit profiles, and in some cases, new currency considerations. Banks that invest in developing these capabilities now are building the infrastructure for the next phase of Bangladesh's export story.</div>
+  </div>
+</div>
+
+<!-- ══ 11. DATA INTELLIGENCE ════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Data Intelligence</div>
+  <div class="section-title">Six Months of $3B+ Remittance; RMG Trend Reversal</div>
+  <div class="section-rule"></div>
+
+  <p>May 2026's $3.43 billion remittance inflow extended Bangladesh's extraordinary run to six consecutive months above $3 billion. The July–May FY26 cumulative of $32.76 billion is running 19.1% ahead of the equivalent prior-year period. At this trajectory, FY26 total remittances will comfortably establish a new annual record, surpassing FY25's total with one month of the fiscal year remaining.</p>
+
+  <div class="chart-title">Remittance Inflow Trend — Dec 2025 to May 2026 (USD Billion)</div>
+
+  <div class="bar-row">
+    <div class="bar-label">Dec '25</div>
+    <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
+    <div class="bar-val">$2.60B</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Jan '26</div>
+    <div class="bar-track"><div class="bar-fill accent" style="width:81%"></div></div>
+    <div class="bar-val">$3.10B</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Feb '26</div>
+    <div class="bar-track"><div class="bar-fill accent" style="width:79%"></div></div>
+    <div class="bar-val">$3.01B</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Mar '26</div>
+    <div class="bar-track"><div class="bar-fill accent" style="width:100%"></div></div>
+    <div class="bar-val">$3.78B ★</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Apr '26</div>
+    <div class="bar-track"><div class="bar-fill accent" style="width:83%"></div></div>
+    <div class="bar-val">$3.13B</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">May '26</div>
+    <div class="bar-track"><div class="bar-fill good" style="width:91%"></div></div>
+    <div class="bar-val">$3.43B</div>
+  </div>
+
+  <p style="font-size:11px;color:#8B8FA8;margin-top:12px;">★ March 2026 all-time record. May's $3.43B includes Eid-ul-Azha advance transfers and reflects +15.34% YoY growth. Source: Bangladesh Bank.</p>
+
+  <h3>RMG — The Trend Has Turned</h3>
+
+  <div class="chart-title">RMG Export YoY Growth — Monthly (FY26)</div>
+  <div class="bar-row">
+    <div class="bar-label">Jan '26</div>
+    <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+    <div class="bar-val">+4.2%</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Feb '26</div>
+    <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
+    <div class="bar-val">−1.8%</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Mar '26</div>
+    <div class="bar-track"><div class="bar-fill" style="width:25%"></div></div>
+    <div class="bar-val">−3.2%</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Apr '26</div>
+    <div class="bar-track"><div class="bar-fill good" style="width:100%"></div></div>
+    <div class="bar-val">+31.2% *</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">May '26</div>
+    <div class="bar-track"><div class="bar-fill accent" style="width:35%"></div></div>
+    <div class="bar-val">−8.3%</div>
+  </div>
+
+  <p style="font-size:11px;color:#8B8FA8;margin-top:12px;">* April's +31.2% reflects base effect from depressed April 2025. May's −8.3% is the first unambiguous demand-driven decline. Source: BGMEA.</p>
+</div>
+
+<!-- ══ 12. INSIGHT OF THE MONTH ══════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Insight of the Month</div>
+  <div class="section-title">The Hormuz Dividend: Quantifying $29/bbl of Oil Price Relief for Bangladesh</div>
+  <div class="section-rule"></div>
+
+  <p>When Brent crude fell from $109 to approximately $80 per barrel in six trading sessions following the US-Iran peace deal announcement, it produced one of the most consequential commodity price moves for Bangladesh's current account in years. The magnitude of the relief — $29 per barrel — is large enough to warrant a careful quantification exercise: what does this mean for Bangladesh's import bill, inflation, and fiscal position?</p>
+
+  <h3>The Energy Import Arithmetic</h3>
+
+  <p>Bangladesh imports approximately 1.4 million tonnes of crude oil annually, primarily through Gulf supply routes. At $109/bbl, this represents a crude oil import cost of approximately $1.1 billion per year at current volumes. At $80/bbl, the same volume costs approximately $790 million — a reduction of approximately $310 million on crude alone. LNG imports, which are larger in volume terms and represent a more significant share of Bangladesh's energy import bill, reprice on oil-indexed formulas with a 30–60 day lag. At representative LNG-to-crude price ratios, a sustained $29/bbl crude reduction translates to a $3.50–$4.50/mmbtu LNG price decline over the next quarter — a potentially significant reduction given Bangladesh's LNG import volumes.</p>
+
+  <p>Aggregating crude and LNG, the estimated annualised energy import cost savings from a sustained $29/bbl Brent reduction is approximately $600–900 million. Set against the approximately $4.8 billion annualised cost surge from the crisis peak, this represents a 12–19% reversal — meaningful but not complete. Full energy import bill normalisation requires both Brent stabilising at or below $80/bbl and physical strait transit resumption (which drives both supply availability and shipping cost for Gulf-origin cargoes).</p>
+
+  <h3>The Inflation Lag</h3>
+
+  <p>The domestic inflation response will be delayed by 6–10 weeks, reflecting the supply chain from international commodity pricing to retail fuel and food prices. Bangladesh administered a fuel price increase to diesel Tk115/litre in April — unwinding this requires a separate policy decision that the government will not take before CPI shows clear sustained moderation. The practical implication: June and possibly July CPI prints may remain above 9% even though the Hormuz deal is in place. This creates a perverse optics problem for the central bank — real conditions are improving, but the reported data will not confirm it for weeks.</p>
+
+  <p><strong>MAY INT's assessment:</strong> The Hormuz deal, if implemented on schedule, represents a genuine turning point for Bangladesh's macro cycle. The external account improvement is already materialising (reserves, lower energy costs incoming). The domestic inflation relief will follow with a lag. The sequencing of the central bank's response — specifically, when Bangladesh Bank signals easing — will determine whether the recovery is orderly or leaves behind unnecessary tightening damage. July's monetary policy statement is the first major test of that sequencing judgment.</p>
+</div>
+
+<!-- ══ 13. CASE STUDY ═════════════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Case Study</div>
+  <div class="section-title">The RMG Exporter's Margin Squeeze: When Volume Falls and Freight Rises Simultaneously</div>
+  <div class="section-rule"></div>
+
+  <p>Consider a mid-sized Bangladesh RMG exporter — knitwear, primary markets in the EU and USA — with a monthly export volume of $15–20 million and a financing facility comprising a working capital revolving credit and invoice discounting against confirmed LCs from European buyers.</p>
+
+  <p>In May 2026, this exporter's shipments declined approximately 8% from the prior year's volume. The unit economics of each shipment have also compressed: freight costs have risen approximately 40% above pre-crisis baselines (the WCI moved from roughly $2,500 to $3,549/40ft), and while raw cotton input costs have softened slightly to approximately $1.55/kg, the net margin on EU-destined shipments is materially lower than it was twelve months ago.</p>
+
+  <h3>The Working Capital Implication</h3>
+
+  <p>For the lending bank, lower export volumes directly reduce the borrower's eligible invoice pool for discounting — meaning the facility is less drawn, and therefore generating less revenue, at the same time the borrower's cash flow is under pressure. This is the perverse dynamic of invoice discounting in an export downturn: the facility shrinks precisely when the client most needs it. Banks that built concentration in RMG working capital during the growth years are now experiencing both reduced utilisation and increased credit risk simultaneously.</p>
+
+  <h3>Freight Cost Pass-Through</h3>
+
+  <p>The exporter has two choices when freight costs rise: absorb the increase in their margin, or attempt to pass it through to the buyer in pricing negotiations. The structural reality of Bangladesh's position in the global RMG supply chain — competing against Vietnam, Cambodia, and increasingly Ethiopia for price-sensitive buyer orders — limits the pass-through option. Buyers with established Bangladesh sourcing relationships will resist price increases, especially in a demand-softening environment. Most exporters are absorbing 60–80% of the freight increase, with 20–40% reflected in delayed order acceptance for marginal buyers.</p>
+
+  <h3>Approach for Credit Assessors</h3>
+
+  <p>Banks reviewing RMG exporter credit facilities in the current environment should update their financial models to reflect: (1) a conservative 8–10% year-on-year volume decline as the base case; (2) freight costs at current WCI levels rather than pre-crisis baselines; and (3) a 3–4 percentage point gross margin compression from the combined volume and cost effects. Under these assumptions, interest coverage ratios for leveraged RMG borrowers will have compressed — in some cases to levels that warrant a facility covenant review before end of Q3.</p>
+</div>
+
+<!-- ══ 14. THOUGHT LEADERSHIP ════════════════════════════════ -->
+<div class="section">
+  <div class="section-label">Thought Leadership</div>
+  <div class="section-title">Allocating the Peace Dividend: How Bangladesh Should Deploy Its Hormuz Relief</div>
+  <div class="section-rule"></div>
+
+  <p>When an exogenous shock ends, the political economy question that follows is invariably the same: who gets the relief, and in what form? The Hormuz peace deal will, over the coming months, reduce Bangladesh's energy import bill by an estimated $600–900 million on an annualised basis. Combined with the ADB budget support loan and the IMF tranche in sight, Bangladesh's fiscal and external position is about to improve materially. How that improvement is allocated will define whether June 2026 becomes a genuine turning point or a missed opportunity.</p>
+
+  <h3>The Three Competing Claims</h3>
+
+  <p><strong>Consumer relief:</strong> The politically obvious response to lower energy costs is to pass the savings through to consumers via lower fuel prices. With CPI at 9.42% and food inflation at 9.06%, the case for retail price relief is real. The government reversed a long-standing subsidy framework to raise fuel prices in April — partially reversing that increase as international prices fall would be both economically defensible and politically popular.</p>
+
+  <p><strong>Fiscal consolidation:</strong> The IMF is explicitly expecting the energy cost relief to contribute to fiscal improvement rather than expanded spending. The programme's conditionality framework penalises subsidy expansion and rewards primary balance improvement. Using the Hormuz dividend to reduce the fiscal deficit would improve Bangladesh's IMF scorecard, support the sixth tranche disbursement, and reduce the government's borrowing requirement — with positive knock-on effects for private sector credit availability.</p>
+
+  <p><strong>Structural investment:</strong> The most forward-looking allocation of the energy relief is investment in structural change — specifically, the renewable energy capacity that would reduce Bangladesh's future exposure to Hormuz-type shocks. The crisis has demonstrated, quantifiably, the cost of energy import dependency. The cost of solar and wind capacity, amortised over 20 years, is now unambiguously lower than the cost of the Hormuz crisis over three months. DFI co-financing frameworks (ADB, World Bank, IFC) are available and already mandated in Bangladesh's direction.</p>
+
+  <h3>The Pragmatic Path</h3>
+
+  <p>Policymakers rarely choose cleanly between these options — and nor should they. A credible allocation framework would be: 40% to fiscal consolidation (IMF conditionality satisfaction), 35% to partial retail price normalisation (consumer relief, inflation management), and 25% to accelerated renewable energy investment (structural risk reduction). The IMF, if presented with this framework explicitly, would likely find it acceptable — fiscal consolidation is the priority, but not at the expense of social stability or structural investment.</p>
+
+  <p><strong>MAY INT's assessment:</strong> The Hormuz peace dividend is a policy opportunity that Bangladesh has earned through an exceptionally difficult quarter. The country managed an energy shock, a freight crisis, an inflation surge, and an RMG demand slowdown simultaneously — while maintaining FX stability, IMF programme continuity, and record remittance performance. The dividend should be deployed with the same discipline. Structural reform is harder when things are going well than when they are going badly — and things, finally, are beginning to go better. July's monetary policy review, the IMF fifth review completion, and the September fuel price policy decision are the three moments when Bangladesh's intentions will be tested.</p>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<div class="footer">
+  <div class="footer-logo"><span>The Trading Post</span> &mdash; MAY International Trade Services Limited</div>
+  <div class="footer-sub">Monthly Trade Intelligence &middot; Dhaka, Bangladesh &middot; Issue #6, June 2026</div>
+  <div class="footer-contact">
+    <a href="https://mayintbd.com">mayintbd.com</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:info@mayinternational.com.bd">info@mayinternational.com.bd</a>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-disclaimer">
+    This newsletter is produced for informational purposes only. The data and analysis contained herein are sourced from publicly available information and MAY INT's proprietary intelligence platform. Nothing in this publication constitutes financial, legal, or compliance advice. Recipients should conduct their own due diligence before acting on any information contained herein.
+    <br><br>
+    Data sourced from: Bangladesh Bank, BGMEA, Bangladesh Bureau of Statistics, Drewry (WCI), IMF, Asian Development Bank, World Bank, Trading Economics, Bloomberg. Commodity and freight rates reflect mid-June 2026 market levels; energy prices subject to significant volatility in current market conditions.
+    <br><br>
+    &copy; 2026 MAY International Trade Services Limited. All rights reserved. To update preferences, contact <a href="mailto:info@mayinternational.com.bd" style="color:#4A4E60;">info@mayinternational.com.bd</a>
+  </div>
+</div>
+
+</div><!-- /.container -->
+</div><!-- /.wrapper -->
+</body>
+</html>
